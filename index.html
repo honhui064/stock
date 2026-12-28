@@ -89,7 +89,7 @@ const norm=c=>{c=String(c).replace(/[,，、\s]+/g,'').slice(0,80);return c.repl
 const codesOf=v=>[...new Set(String(v??'').replace(/(^|[,，、\s])A\s*P\s*\/?\s*N[.:：\s]*(?=[^\s,，、])/gi,'$1').split(/[,，、\s]+/).filter(Boolean))];
 const num=v=>Math.max(0,Math.round(+v)||0),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const find=id=>items.find(i=>i.id===id),isLow=i=>i.known&&i.qty<=i.min;
-function say(t,u){$('tt').textContent=t;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,7000)}
+function say(t,u){$('tt').textContent=t;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,5000)}
 function msg(t){$('msg').textContent=t;$('msg').hidden=!t}
 const OK=/^https:\/\/script\.google\.com\/(a\/(macros\/)?[^/]+\/)?(macros\/)?s\/[\w-]+\/exec$/;
 let conf={};try{conf=JSON.parse(localStorage.getItem('stock-conf')||'{}')}catch{}
