@@ -51,7 +51,7 @@ h2.ct{font-size:13px;color:var(--dim);margin:16px 0 0}h2.ct:first-child{margin-t
 .row{grid-template-columns:52px minmax(0,1fr) auto;padding:12px 0}.n{font-size:23px;padding:9px 2px}.sub{gap:8px}.sub button{min-height:40px;padding-inline:14px;font-size:15px}}
 [hidden]{display:none!important}#sv{width:100%;height:36vh;object-fit:cover;border-radius:6px;margin-top:10px;background:#000}footer{padding:24px 16px;text-align:center}footer button{border:0;color:var(--dim);font-size:14px}
 </style></head><body>
-<header><div class="in"><h1>防盜線材庫存 <small id="ver">V6</small></h1><div class="hb"><button class="main" id="scan">掃描進貨</button><button id="use">掃描使用</button><button id="add">新增</button></div></div></header>
+<header><div class="in"><h1>防盜線材庫存 <small id="ver">V6.1</small></h1><div class="hb"><button class="main" id="scan">掃描進貨</button><button id="use">掃描使用</button><button id="add">新增</button></div></div></header>
 <nav><div class="in"><button data-t="stock">庫存</button><button data-t="log">紀錄</button></div></nav>
 <div id="order" hidden><div class="in"><h2 id="oh"></h2><ul id="ol"></ul></div></div>
 <main class="in">
@@ -95,7 +95,7 @@ const codesOf=v=>[...new Set(String(v??'').replace(/(^|[,，、\s])A\s*P\s*\/?\s
 const num=v=>Math.max(0,Math.round(+v)||0),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const find=id=>items.find(i=>i.id===id),isLow=i=>i.known&&i.qty<=i.min;
 // 分類：常用的固定順序，其他照出現順序排在後面。fcat 是目前篩選的分類，null 代表全部
-const CATS=['iPhone','Watch','iPad','家庭','Mac','線材類'],opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+const CATS=['iPhone','Watch','iPad','Mac','家庭','線材類'],opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
 let fcat=null,oldServer=false;
 const cats=()=>[...new Set([...CATS.filter(c=>items.some(i=>i.cat===c)),...items.map(i=>i.cat).filter(Boolean)])],allCats=()=>[...new Set([...CATS,...cats()])];
 function catSel(el,v,more){el.innerHTML=opt('','未分類')+allCats().map(c=>opt(c,c)).join('')+(more?opt('+','＋ 新增分類…'):'');el.value=v||''}
