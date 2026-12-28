@@ -35,20 +35,20 @@ label{display:block;margin-top:12px;font-weight:500}label input,label textarea{m
 #toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:520px;margin:auto;background:#111;color:#fff;border:1px solid #666;border-radius:8px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}#toast button{background:var(--y);color:#111;border:0;flex:none;font-weight:700}
 #msg{padding:10px 0;font-weight:500}
 .hb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}select{font:inherit;color:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--dim);border-radius:6px;background:var(--bg);margin-top:4px}
-#snew,#spk{border:2px solid var(--ink);border-radius:8px;padding:14px;margin-top:14px;overflow-wrap:anywhere}.sq{width:76px;text-align:center;font-size:20px}#sd{max-height:calc(100dvh - 24px);overflow:auto}
+#snew{border:2px solid var(--ink);border-radius:8px;padding:14px;margin-top:14px;overflow-wrap:anywhere}.sq{width:76px;text-align:center;font-size:20px}#sd{max-height:calc(100dvh - 24px);overflow:auto}
 header .in{flex-wrap:wrap;gap:8px;padding-block:12px 4px}h1{font-size:20px}h2{font-size:18px}h3{font-size:15px}label,.lead{font-size:14px}
 header button{min-height:38px;padding:5px 12px;font-size:14px}nav button{min-height:40px;font-size:15px;padding:6px 12px;border-bottom-width:3px}
 #order .in{padding-block:10px}#oh{font-size:16px;margin:0 0 4px}#order ul{margin:0}#order li{padding:5px 0;font-size:15px}#order button{min-height:36px;padding:4px 12px;font-size:14px}
 section{padding-block:6px}.row{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 0;column-gap:10px}.n{font-size:20px;padding:8px 2px}.n.big{font-size:14px;padding-block:11px}.d{font-size:13px}
 .sub{grid-column:auto;flex-wrap:nowrap;gap:6px}.sub button{min-height:36px;padding:4px 10px;font-size:14px;white-space:nowrap}
 .log b{font-size:17px}.log button{min-height:36px;padding:4px 12px;font-size:14px}dialog{padding:16px}.acts button{min-height:40px;font-size:15px;padding:6px 14px}footer button{font-size:13px}
-#qv,#sc{margin-top:6px}#ebx{border:2px solid var(--y);border-radius:8px;padding:12px;margin-top:12px;overflow-wrap:anywhere}#ebx button{min-height:40px;margin-top:10px;font-size:15px;padding:6px 14px}dialog:focus-visible{outline:0}
+#qv,#sc{margin-top:6px}#ebx{border:2px solid var(--y);border-radius:8px;padding:12px;margin-top:12px;overflow-wrap:anywhere}#ebx button{min-height:40px;margin-top:10px;font-size:15px;padding:6px 14px}dialog:focus-visible,#sh:focus{outline:0}
 .bar{display:flex;gap:8px;margin-top:4px}.bar button{flex:none}#bv{width:100%;height:36vh;object-fit:cover;border-radius:6px;background:#000}
 @media(min-width:700px){.in{max-width:820px;padding-inline:24px}h1{font-size:24px}header .in{padding-block:16px 6px}header button{font-size:15px;min-height:42px;padding-inline:16px}h3{font-size:16px}
 .row{grid-template-columns:52px minmax(0,1fr) auto;padding:12px 0}.n{font-size:23px;padding:9px 2px}.sub{gap:8px}.sub button{min-height:40px;padding-inline:14px;font-size:15px}}
 [hidden]{display:none!important}#sv{width:100%;height:36vh;object-fit:cover;border-radius:6px;margin-top:10px;background:#000}footer{padding:24px 16px;text-align:center}footer button{border:0;color:var(--dim);font-size:14px}
 </style></head><body>
-<header><div class="in"><h1>防盜線材庫存</h1><div class="hb"><button class="main" id="scan">掃碼進貨</button><button id="use">掃碼使用</button><button id="add">新增</button></div></div></header>
+<header><div class="in"><h1>防盜線材庫存</h1><div class="hb"><button class="main" id="scan">掃描進貨</button><button id="use">掃描使用</button><button id="add">新增</button></div></div></header>
 <nav><div class="in"><button data-t="stock">庫存</button><button data-t="log">紀錄</button></div></nav>
 <div id="order" hidden><div class="in"><h2 id="oh"></h2><ul id="ol"></ul></div></div>
 <main class="in">
@@ -61,16 +61,15 @@ section{padding-block:6px}.row{grid-template-columns:44px minmax(0,1fr) auto;pad
 <dialog id="qd" aria-labelledby="qt"><form id="qf"><h2 id="qt"></h2><p id="qp" class="lead"></p><label for="qv" id="ql"></label><input id="qv" type="number" inputmode="numeric" min="0" step="1" required><div class="acts"><button class="main" id="qgo">儲存</button><button type="button" data-x>取消</button></div></form></dialog>
 <dialog id="ed" aria-labelledby="et"><form id="ef"><h2 id="et"></h2><p id="eh" class="lead" role="status"></p>
 <label>品名<input id="en" required maxlength="80"></label>
-<div class="two"><label>現有數量<input id="eq" type="number" inputmode="numeric" min="0" step="1"></label><label>剩幾個要叫貨<input id="em" type="number" inputmode="numeric" min="0" step="1"></label></div>
-<label for="ec">條碼</label><div class="bar"><input id="ec" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="escan">掃碼</button></div>
+<div class="two"><label><span id="eql"></span><input id="eq" type="number" inputmode="numeric" min="0" step="1"></label><label>剩幾個要叫貨<input id="em" type="number" inputmode="numeric" min="0" step="1"></label></div>
+<label for="ec">條碼</label><div class="bar"><input id="ec" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="escan">掃描</button></div>
 <div id="ebx" role="status" hidden><b>這個條碼已經有了</b><p id="ebt"></p><button type="button" class="main" id="ego">直接進貨</button></div>
 <div class="acts"><button class="main" id="esave">儲存</button><button type="button" data-x>取消</button><button type="button" id="unord">取消已叫貨</button><button type="button" id="del">刪除品項</button></div></form></dialog>
-<dialog id="bd" aria-labelledby="bh"><h2 id="bh">掃條碼</h2><p class="lead" id="bm" role="status"></p><video id="bv" playsinline muted></video><div class="acts"><button type="button" data-x>關閉</button></div></dialog>
-<dialog id="sd" aria-labelledby="sh"><h2 id="sh"></h2><p class="lead" id="sm" role="status"></p>
+<dialog id="bd" aria-labelledby="bh"><h2 id="bh">掃描條碼</h2><p class="lead" id="bm" role="status"></p><video id="bv" playsinline muted></video><div class="acts"><button type="button" data-x>關閉</button></div></dialog>
+<dialog id="sd" aria-labelledby="sh"><h2 id="sh" tabindex="-1" autofocus></h2><p class="lead" id="sm" role="status"></p>
 <form id="sf"><label for="sc" style="margin:0">用掃描槍逼一下，或輸入條碼後按 Enter</label><input id="sc" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></form>
 <video id="sv" playsinline muted hidden></video>
-<div class="acts" style="margin-top:10px"><button type="button" class="main" id="scam">開啟相機</button><button type="button" id="spic">拍照掃碼</button><input id="sfile" type="file" accept="image/*" capture="environment" hidden></div>
-<div id="spk" hidden><h3>照片裡有好幾個條碼，哪個是這個品項的？</h3><div class="acts" id="spl"></div></div>
+<div class="acts" style="margin-top:10px"><button type="button" class="main" id="scam">開啟相機</button></div>
 <div id="snew" hidden><h3 id="snt"></h3><label>這是哪個品項<select id="ssel"></select></label><label id="snw">新品項的品名<input id="snn" maxlength="80"></label><div class="acts"><button type="button" class="main" id="slink">記住這個條碼</button><button type="button" id="sskip">略過</button></div></div>
 <div id="sl"></div>
 <div class="acts"><button type="button" class="main" id="sgo"></button><button type="button" id="sx" data-x>關閉</button></div></dialog>
@@ -129,7 +128,7 @@ let eq0='',dupId=null;
 // 條碼已經記在別的品項時，馬上提醒，避免重複新增
 const dupOf=v=>codesOf(v).map(c=>items.find(x=>x.id!==cur&&x.codes.some(y=>bare(y)===bare(c)))).find(Boolean);
 function dupShow(){const i=dupOf($('ec').value);dupId=i?.id||null;$('ebx').hidden=!i;$('esave').disabled=!!i;$('ego').hidden=!!cur;if(i)$('ebt').textContent=i.name+(i.known?'，現有 '+i.qty:'，還沒填數量')}
-function edit(id,note){cur=id;const i=id?find(id):{};$('et').textContent=id?'編輯品項':'新增品項';$('eh').textContent=note||'';$('eh').hidden=!note;$('en').value=i.name||'';$('em').value=i.min??1;$('ec').value=(i.codes||[]).join(', ');keys='';$('eq').value=eq0=i.known?String(i.qty):'';dupShow();$('unord').hidden=!i.ordered;$('del').hidden=!id;$('del').textContent='刪除品項';$('ed').showModal();if(note)$('eq').focus()}
+function edit(id,note){cur=id;const i=id?find(id):{};$('et').textContent=id?'編輯品項':'新增品項';$('eql').textContent=id?'現有數量':'進貨數量';$('eh').textContent=note||'';$('eh').hidden=!note;$('en').value=i.name||'';$('em').value=i.min??1;$('ec').value=(i.codes||[]).join(', ');keys='';$('eq').value=eq0=i.known?String(i.qty):'';dupShow();$('unord').hidden=!i.ordered;$('del').hidden=!id;$('del').textContent='刪除品項';$('ed').showModal();if(note)$('eq').focus()}
 function render(){
  const need=items.filter(i=>isLow(i)&&!i.ordered);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===tab));for(const t of['stock','log'])$(t).hidden=t!==tab||!ready;
@@ -154,11 +153,12 @@ $('qf').onsubmit=e=>{e.preventDefault();const v=num($('qv').value),i=find(cur);$
 $('ef').onsubmit=e=>{e.preventDefault();const o={name:$('en').value.trim(),min:$('em').value===''?1:num($('em').value),codes:codesOf($('ec').value).join(', ')},q=$('eq').value;if(!o.name)return;
  dupShow();if(dupId)return;
  $('ed').close();
- if(!cur){send({k:'create',list:[{...o,id:uid(),qty:q}]});return say(o.name+' 已新增')}
+ // 有填進貨數量就先建立、再記一筆到貨，紀錄才查得到
+ if(!cur){const id=uid(),v=num(q);send({k:'create',list:[{...o,id,qty:v?'0':q}]});if(v)send({k:'in',id,v});return say(o.name+' 已新增'+(v?'，進貨 '+v:''))}
  if(!find(cur))return;send({k:'save',id:cur,...o});
  // 只有真的改了數量才校正，避免蓋掉別台裝置剛扣的數量
  if(q!==''&&q!==eq0){const id=cur,l=send({k:'count',id,v:num(q)});say(o.name+' 數量已改為 '+num(q),undoOf(id,l))}else say(o.name+' 已儲存')};
-$('ego').onclick=()=>{const id=dupId;if(!find(id))return;$('ed').close();ask(id,'in')};
+$('ego').onclick=()=>{const id=dupId;if(!find(id))return;const v=num($('eq').value);$('ed').close();ask(id,'in');if(v){$('qv').value=v;$('qv').select()}};
 $('ec').oninput=dupShow;
 $('unord').onclick=()=>{const i=find(cur);$('ed').close();if(i){send({k:'ordered',id:cur,on:false});say(i.name+' 已取消叫貨標記')}};
 // 條碼格：掃描槍逼完的 Enter 只收下條碼，不會直接存檔
@@ -173,7 +173,7 @@ $('escan').onclick=async()=>{$('bm').textContent='正在開啟相機…';$('bd')
  try{lib();const s=await navigator.mediaDevices.getUserMedia(CAM);if(!$('bd').open)return s.getTracks().forEach(t=>t.stop());bs=s;$('bv').srcObject=s;await $('bv').play();$('bm').textContent='對準條碼，掃到就會自動填入。';
   while(bs===s){let r=[];try{r=await det.detect($('bv'))}catch{}const shop=r.filter(x=>/^(ean|upc)/.test(x.format)),l=[...new Set((shop.length?shop:r).map(x=>norm(x.rawValue)).filter(Boolean))];if(bs!==s)break;
    if(l.length===1){beep(true);addCode(l[0],$('ec').value);$('bd').close();break}if(l.length>1)$('bm').textContent='看到好幾個條碼，請靠近一點，一次只對一個。';await new Promise(r=>setTimeout(r,120))}}
- catch(e){$('bm').textContent=camErr(e).replace('「拍照掃碼」','手動輸入')}};
+ catch(e){$('bm').textContent=camErr(e)}};
 $('bd').addEventListener('close',()=>{bs?.getTracks().forEach(t=>t.stop());bs=null;$('bv').srcObject=null});
 $('del').onclick=()=>{if($('del').textContent==='刪除品項'){$('del').textContent='再按一次確定刪除';return}const n=find(cur)?.name;$('ed').close();send({k:'del',id:cur});say(n+' 已刪除')};
 $('bulkgo').onclick=()=>{const rows=$('bulk').value.split('\n').map(l=>l.split(/[,，\t]/).map(x=>x.trim())).filter(r=>r[0]);if(!rows.length)return;
@@ -193,7 +193,9 @@ function hit(c,n=1){c=norm(c);if(!c)return;if(pend&&!byCode(c)){const w=wait.fin
  sdraw()}
 let pendN=1;
 const next=()=>{const w=wait.shift();if(w)hit(w.c,w.n)};
-function openScan(m){if(m!==smode){smode=m;sess={};pend=null;wait=[]}$('sh').textContent='掃碼'+W();try{ac=ac||new AudioContext();ac.resume()}catch{}$('sm').textContent='掃一件算一件，一張照片也可以拍好幾件。全部掃完再按「確認'+W()+'」。';$('spk').hidden=true;sdraw();$('sd').showModal();$('sc').value='';keys='';if(matchMedia('(pointer:coarse)').matches)camOn();else $('sc').focus()}
+// 手機、iPad 不自動點進輸入框，免得跳出鍵盤
+const touch=()=>matchMedia('(pointer:coarse)').matches,toBox=()=>{if(!touch())$('sc').focus()};
+function openScan(m,old){smode=m;({sess,pend,pendN,wait}=old||{sess:{},pend:null,pendN:1,wait:[]});$('sh').textContent='掃描'+W();try{ac=ac||new AudioContext();ac.resume()}catch{}$('sm').textContent='掃一件算一件。全部掃完再按「確認'+W()+'」。';sdraw();$('sd').showModal();$('sc').value='';keys='';if(touch())camOn();else $('sc').focus()}
 $('scan').onclick=()=>openScan('in');$('use').onclick=()=>openScan('use');
 // 中文輸入法開著時，改用按鍵位置還原掃描槍打的字
 function track(e){const m=/^(?:Digit|Numpad)(\d)$|^Key([A-Z])$/.exec(e.code);if(m)keys+=m[1]??m[2];else if(e.code==='Minus')keys+=e.shiftKey?'_':'-';else if(e.code==='Backspace')keys=keys.slice(0,-1);else return false;return true}
@@ -202,8 +204,8 @@ $('sf').onsubmit=e=>{e.preventDefault();const v=$('sc').value;$('sc').value='';k
 $('ssel').onchange=()=>{$('snw').hidden=smode!=='in'||!!$('ssel').value};
 $('slink').onclick=()=>{const c=pend,n=pendN;let id=$('ssel').value;if(!id&&smode!=='in'){$('sm').textContent='請先選這是哪個品項。';return $('ssel').focus()}if(!id){const name=$('snn').value.trim();if(!name){$('sm').textContent='請先寫品名，或選一個現有品項。';return $('snn').focus()}
   id=uid();send({k:'create',list:[{id,name,qty:'0',min:'',codes:c}]})}else send({k:'link',id,code:c});
- pend=null;hit(c,n);next();if(!pend&&!stream)$('sc').focus()};
-$('sskip').onclick=()=>{pend=null;$('sm').textContent='已略過這個條碼。';next();sdraw();if(!pend&&!stream)$('sc').focus()};
+ pend=null;hit(c,n);next();if(!pend&&!stream)toBox()};
+$('sskip').onclick=()=>{pend=null;$('sm').textContent='已略過這個條碼。';next();sdraw();if(!pend&&!stream)toBox()};
 $('sl').onchange=e=>{const id=e.target.dataset.s;if(id){sess[id]=num(e.target.value);setTimeout(sdraw)}};
 $('sl').onclick=e=>{const id=e.target.dataset.sr;if(id){delete sess[id];sdraw()}};
 $('sgo').onclick=()=>{const l=Object.entries(sess).filter(([id,n])=>n>0&&find(id));if(!l.length||pend)return;
@@ -211,30 +213,18 @@ $('sgo').onclick=()=>{const l=Object.entries(sess).filter(([id,n])=>n>0&&find(id
  const un=l.map(([id,v])=>undoOf(id,send({k:smode,id,v})));sess={};$('sd').close();say('已'+W()+' '+l.reduce((s,[,n])=>s+n,0)+' 件',()=>un.forEach(f=>f()))};
 function lib(){det??=new BarcodeDetectionAPI.BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar','qr_code','data_matrix']})}
 function camOff(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('sv').srcObject=null;$('sv').hidden=true;$('scam').textContent='開啟相機'}
-const CAM={video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}},camErr=e=>e.name==='NotAllowedError'?'相機沒有被允許。請在瀏覽器的網站設定允許相機，或改用「拍照掃碼」。':'這台裝置開不了相機，請改用「拍照掃碼」或掃描槍。';
+const CAM={video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}},camErr=e=>e.name==='NotAllowedError'?'相機沒有被允許。請在瀏覽器的網站設定允許相機，或改用掃描槍、手動輸入。':'這台裝置開不了相機，請改用掃描槍或手動輸入。';
 async function camOn(){if(stream||$('scam').disabled)return;$('scam').disabled=true;$('sm').textContent='正在開啟相機…';
  try{lib();const s=await navigator.mediaDevices.getUserMedia(CAM);
   if(!$('sd').open)s.getTracks().forEach(t=>t.stop());else{stream=s;$('sv').srcObject=s;$('sv').hidden=false;await $('sv').play();$('scam').textContent='關閉相機';$('sm').textContent='對準條碼就自動加 1。同款很多件時，掃一次再改數字最快。';seen={};loop(s)}}
  catch(e){camOff();$('sm').textContent=camErr(e)}$('scam').disabled=false}
 async function loop(s){while(stream===s){try{{let r=await det.detect($('sv'));const shop=r.filter(x=>/^(ean|upc)/.test(x.format));if(shop.length)r=shop;for(const {rawValue:v} of r){const n=Date.now(),q=byCode(v)?.id||norm(v),o=seen[q]||0;seen[q]=n;if(n-o>1500&&stream===s&&!pend&&!document.activeElement?.dataset.s)hit(v)}}}catch{}await new Promise(r=>setTimeout(r,120))}}
-$('scam').onclick=()=>stream?camOff():camOn();$('sd').addEventListener('close',camOff);
-async function read(b){const L=Math.max(b.width,b.height);
- for(const [part,size] of [[1,Math.min(L,2800)],[1,4000],[.6,2800],[.6,1500]]){const w=b.width*part,h=b.height*part,k=size/Math.max(w,h),c=document.createElement('canvas');c.width=w*k;c.height=h*k;
-  c.getContext('2d').drawImage(b,(b.width-w)/2,(b.height-h)/2,w,h,0,0,c.width,c.height);const r=await det.detect(c);c.width=c.height=0;if(r.length)return r}
- return[]}
-function photo(all){const shop=all.filter(x=>/^(ean|upc)/.test(x.f)),l=(shop.length?shop:all).map(x=>x.c),n={},rest=[...new Set(l.filter(c=>!byCode(c)).map(norm))];
- // 同一包貼兩張不同標籤時只算 1 件：同一款取「同一種標籤」出現最多的次數
- for(const c of l){const i=byCode(c);if(i){const m=n[i.id]??={};m[c]=(m[c]||0)+1}}
- const known=Object.entries(n).map(([id,m])=>[find(id),Math.max(...Object.values(m))]);
- if(!l.length){beep(false);$('sm').textContent='沒有讀到條碼，請靠近一點、對焦清楚再拍一次。';return}
- if(known.length){known.forEach(([i,k])=>sess[i.id]=(sess[i.id]||0)+k);beep(true);$('sm').textContent='掃到：'+known.map(([i,k])=>i.name+' '+k+' 件').join('、')+(rest.length?'。另有 '+rest.length+' 個沒登記的條碼，新品項請單獨拍。':'');return sdraw()}
- if(rest.length===1)return hit(rest[0]);
- beep(false);$('sm').textContent='這些條碼都還沒登記過。';$('spl').innerHTML=rest.map(c=>`<button type="button" data-pk="${esc(c)}">${esc(c)}</button>`).join('');$('spk').hidden=false}
-$('spl').onclick=e=>{const c=e.target.dataset.pk;if(c){$('spk').hidden=true;hit(c)}};
-$('spic').onclick=()=>$('sfile').click();
-$('sfile').onchange=async()=>{const f=$('sfile').files[0];$('spk').hidden=true;$('sfile').value='';if(!f)return;if(pend){$('sfile').value='';$('sm').textContent='請先處理上一個新條碼。';return}$('sm').textContent='辨識中…';
- try{lib();photo((await read(await createImageBitmap(f))).map(x=>({c:x.rawValue.trim(),f:x.format})).filter(x=>x.c))}
- catch{$('sm').textContent='照片辨識失敗，請再試一次，或手動輸入條碼下方的數字。'}};
+$('scam').onclick=()=>stream?camOff():camOn();$('sd').addEventListener('close',()=>{camOff();
+ // 關閉就清空，不留到下次；不小心關掉的可以復原
+ const m=smode,old={sess,pend,pendN,wait},t=Object.values(sess).reduce((s,n)=>s+n,0)+(pend?pendN:0)+wait.reduce((s,w)=>s+w.n,0);
+ sess={};pend=null;wait=[];if(t)say('已清除這次掃的 '+t+' 件',()=>openScan(m,old))});
+// iPad 接掃描槍：沒點輸入框也能直接逼
+document.addEventListener('keydown',e=>{if(!$('sd').open||e.key.length!==1||e.metaKey||e.ctrlKey||e.altKey||document.activeElement?.matches('input,select,textarea'))return;$('sc').focus();keys='';track(e)});
 $('conn').onclick=()=>connect();
 $('kch').onclick=()=>{$('kul').hidden=false;$('kch').hidden=true;$('ku').focus()};
 $('share').onclick=async()=>{const t=location.href.split('#')[0]+tail();try{await navigator.clipboard.writeText(t);say('連結已複製，在其他裝置打開後只要輸入通關密碼')}catch{prompt('請複製這個連結',t)}};
